@@ -62,5 +62,20 @@ namespace Task_Management_System
                 }
             }
         }
+
+        private void editToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            if (dataGridView1.SelectedRows.Count > 0)
+            {
+                DataGridViewRow selectedRow = dataGridView1.SelectedRows[0];
+                int id = Convert.ToInt32(selectedRow.Cells[0].Value);
+
+                EditItemForm editItemForm = new EditItemForm();
+                editItemForm.SelectedItem = context.TaskItems.Find(id);
+                editItemForm.ShowDialog();
+                DataRefresh();
+                
+            }
+        }
     }
 }
