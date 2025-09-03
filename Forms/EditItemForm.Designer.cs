@@ -29,6 +29,7 @@
         private void InitializeComponent()
         {
             panel1 = new Panel();
+            button1 = new Button();
             comboBox2 = new ComboBox();
             label7 = new Label();
             comboBox1 = new ComboBox();
@@ -45,7 +46,6 @@
             label1 = new Label();
             textBox1 = new TextBox();
             SaveItem = new Button();
-            button1 = new Button();
             panel1.SuspendLayout();
             SuspendLayout();
             // 
@@ -72,6 +72,16 @@
             panel1.Name = "panel1";
             panel1.Size = new Size(742, 445);
             panel1.TabIndex = 0;
+            // 
+            // button1
+            // 
+            button1.Location = new Point(423, 390);
+            button1.Name = "button1";
+            button1.Size = new Size(94, 29);
+            button1.TabIndex = 34;
+            button1.Text = "Cancel";
+            button1.UseVisualStyleBackColor = true;
+            button1.Click += button1_Click;
             // 
             // comboBox2
             // 
@@ -216,15 +226,7 @@
             SaveItem.TabIndex = 18;
             SaveItem.Text = "Save";
             SaveItem.UseVisualStyleBackColor = true;
-            // 
-            // button1
-            // 
-            button1.Location = new Point(423, 390);
-            button1.Name = "button1";
-            button1.Size = new Size(94, 29);
-            button1.TabIndex = 34;
-            button1.Text = "Cancel";
-            button1.UseVisualStyleBackColor = true;
+            SaveItem.Click += SaveItem_Click;
             // 
             // EditItemForm
             // 

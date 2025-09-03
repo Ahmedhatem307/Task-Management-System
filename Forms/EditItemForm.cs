@@ -30,8 +30,8 @@ namespace Task_Management_System.Forms
             comboBox1.Items.Add("In Progress");
             comboBox1.Items.Add("Completed");
             comboBox2.DropDownStyle = ComboBoxStyle.DropDownList;
-            
-            switch(SelectedItem.Priority)
+
+            switch (SelectedItem.Priority)
             {
                 case "Low":
                     radioButton1.Checked = true;
@@ -44,7 +44,7 @@ namespace Task_Management_System.Forms
                     break;
             }
 
-            switch(SelectedItem.Status)
+            switch (SelectedItem.Status)
             {
                 case Models.TaskStatus.Pending:
                     comboBox1.SelectedIndex = 0;
@@ -62,7 +62,45 @@ namespace Task_Management_System.Forms
             var item = context.Categories.Find(SelectedItem.CategoryId);
             comboBox2.SelectedItem = item.Name;
 
-            
+        }
+
+        private void SaveItem_Click(object sender, EventArgs e)
+        {
+            TaskItem EditedItem = new TaskItem();
+            EditedItem.Id = SelectedItem.Id;
+            EditedItem.Title = textBox1.Text;
+            EditedItem.Description = richTextBox1.Text;
+            EditedItem.UserId = 1;
+            EditedItem.DueDate = dateTimePicker1.Value;
+
+            if (radioButton1.Checked)
+                EditedItem.Priority = "Low";
+            if (radioButton2.Checked)
+                EditedItem.Priority = "Medium";
+            if (radioButton3.Checked)
+                EditedItem.Priority = "High";
+
+            switch(comboBox1.SelectedIndex)
+            {
+                case 0:
+                    EditedItem.Status = Models.TaskStatus.Pending; break;
+                case 1:
+                    EditedItem.Status= Models.TaskStatus.InProgress; break;
+                case 2:
+                    EditedItem.Status = Models.TaskStatus.Complete; break;
+            }
+
+            var category = context.Categories.FirstOrDefault(c => c.Name == comboBox2.SelectedItem);
+            EditedItem.CategoryId = category.Id;
+
+            context.TaskItems.Update(EditedItem);
+            context.SaveChanges();
+            this.Close();
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            this.Close();
         }
     }
 }

@@ -74,7 +74,6 @@ namespace Task_Management_System
                 editItemForm.SelectedItem = context.TaskItems.Find(id);
                 editItemForm.ShowDialog();
                 DataRefresh();
-                
             }
         }
     }
