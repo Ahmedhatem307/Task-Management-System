@@ -37,6 +37,7 @@ namespace Task_Management_System.Forms
                 (this.ClientSize.Height - panel1.Height) / 2
             );
             panel1.Anchor = AnchorStyles.None;
+            
         }
 
         private void SaveItem_Click(object sender, EventArgs e)
