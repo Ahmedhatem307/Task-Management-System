@@ -22,8 +22,8 @@ namespace Task_Management_System.Models
 
     public enum TaskStatus
     {
-        Pending,
-        InProgress,
-        Complete
+        Pending = 1,
+        InProgress = 2,
+        Complete = 3
     }
 }
