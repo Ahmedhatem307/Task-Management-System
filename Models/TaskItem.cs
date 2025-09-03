@@ -14,6 +14,10 @@ namespace Task_Management_System.Models
         public DateTime? DueDate { get; set; }
         public string? Priority { get; set; }
         public TaskStatus? Status { get; set; }
+        public int UserId { get; set; }
+        public User User { get; set; }
+        public int CategoryId { get; set; }
+        public Category Category { get; set; }
     }
 
     public enum TaskStatus
