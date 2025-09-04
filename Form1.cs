@@ -27,6 +27,20 @@ namespace Task_Management_System
             }).ToList();
             dataGridView1.DataSource = data;
         }
+        private void FilteredData(int StatusNumber)
+        {
+            var data = context.TaskItems.Select(s => new
+            {
+                s.Id,
+                s.Title,
+                s.DueDate,
+                s.Description,
+                s.Priority,
+                s.Status,
+                s.Category.Name,
+            }).Where(t => (int)t.Status == StatusNumber).ToList();
+            dataGridView1.DataSource = data;
+        }
         private void button1_Click(object sender, EventArgs e)
         {
             AddItemForm addItemForm = new AddItemForm();
@@ -37,6 +51,9 @@ namespace Task_Management_System
         private void Form1_Load(object sender, EventArgs e)
         {
             DataRefresh();
+            comboBox1.Items.AddRange(["All","Pending","In Progress", "Completed"]);
+            comboBox1.SelectedIndex = 0;
+            comboBox1.DropDownStyle = ComboBoxStyle.DropDownList;
         }
 
         private void deleteToolStripMenuItem_Click(object sender, EventArgs e)
@@ -74,6 +91,21 @@ namespace Task_Management_System
                 editItemForm.SelectedItem = context.TaskItems.Find(id);
                 editItemForm.ShowDialog();
                 DataRefresh();
+            }
+        }
+
+        private void comboBox1_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            switch (comboBox1.SelectedIndex)
+            {
+                case 0:
+                    DataRefresh(); break;
+                case 1:
+                    FilteredData(1); break;
+                case 2:
+                    FilteredData(2); break;
+                case 3:
+                    FilteredData(3); break;
             }
         }
     }

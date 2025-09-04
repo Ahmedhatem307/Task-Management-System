@@ -71,7 +71,7 @@ namespace Task_Management_System.Forms
             EditedItem.Title = textBox1.Text;
             EditedItem.Description = richTextBox1.Text;
             EditedItem.UserId = 1;
-            EditedItem.DueDate = dateTimePicker1.Value;
+            EditedItem.DueDate = dateTimePicker1.Value.Date;
 
             if (radioButton1.Checked)
                 EditedItem.Priority = "Low";

@@ -46,7 +46,7 @@ namespace Task_Management_System.Forms
 
             newTask.Title = textBox1.Text;
             newTask.Description = richTextBox1.Text;
-            newTask.DueDate = dateTimePicker1.Value;
+            newTask.DueDate = dateTimePicker1.Value.Date;
 
             if (radioButton1.Checked)
                 newTask.Priority = "Low";
