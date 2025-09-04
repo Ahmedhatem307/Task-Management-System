@@ -1,11 +1,16 @@
+using Microsoft.EntityFrameworkCore;
+using System.ComponentModel;
+using System.Linq;
 using Task_Management_System.Forms;
 using Task_Management_System.Models;
+using static Microsoft.EntityFrameworkCore.DbLoggerCategory;
 
 namespace Task_Management_System
 {
     public partial class Form1 : Form
     {
         TaskManagementContext context = new TaskManagementContext();
+        bool sortedAscending = true; // Flag for sorting the due date column
         public Form1()
         {
             InitializeComponent();
@@ -50,10 +55,17 @@ namespace Task_Management_System
 
         private void Form1_Load(object sender, EventArgs e)
         {
-            DataRefresh();
+
             comboBox1.Items.AddRange(["All", "Pending", "In Progress", "Completed"]);
             comboBox1.SelectedIndex = 0;
             comboBox1.DropDownStyle = ComboBoxStyle.DropDownList;
+
+            foreach (DataGridViewColumn column in dataGridView1.Columns)
+            {
+                column.SortMode = DataGridViewColumnSortMode.Automatic;
+            }
+
+            DataRefresh();
         }
 
         private void deleteToolStripMenuItem_Click(object sender, EventArgs e)
@@ -123,6 +135,47 @@ namespace Task_Management_System
                 Category = s.Category.Name,
             }).Where(t => t.Title.ToLower().StartsWith(text.ToLower())).ToList();
             dataGridView1.DataSource = searchResult;
+        }
+
+        private void dataGridView1_ColumnHeaderMouseClick(object sender, DataGridViewCellMouseEventArgs e)
+        {
+            DataGridViewColumn clickedColumn = dataGridView1.Columns[e.ColumnIndex];
+            string columnName = clickedColumn.DataPropertyName;
+
+            
+
+            var query = context.TaskItems.Select(s => new
+            {
+                s.Id,
+                s.Title,
+                s.DueDate,
+                s.Description,
+                s.Priority,
+                s.Status,
+                Category = s.Category.Name,
+            });
+
+            if(columnName == "DueDate")
+            {
+                if(sortedAscending)
+                {
+                    query = query.OrderBy(t => t.DueDate.Value.Year)
+                                 .ThenBy(t => t.DueDate.Value.Month)
+                                 .ThenBy(t => t.DueDate.Value.Day);
+                    sortedAscending = false;
+                }
+                else
+                {
+                    query = query.OrderByDescending(t => t.DueDate.Value)
+                                 .ThenByDescending(t => t.DueDate.Value.Month)
+                                 .ThenByDescending(t => t.DueDate.Value.Day);
+                    sortedAscending = true;
+                }
+            }
+
+
+            // Sort the DataGridView
+            dataGridView1.DataSource = query.ToList();
         }
     }
 }

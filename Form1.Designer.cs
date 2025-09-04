@@ -53,6 +53,7 @@
             dataGridView1.RowHeadersWidth = 51;
             dataGridView1.Size = new Size(605, 287);
             dataGridView1.TabIndex = 0;
+            dataGridView1.ColumnHeaderMouseClick += dataGridView1_ColumnHeaderMouseClick;
             // 
             // contextMenuStrip1
             // 
