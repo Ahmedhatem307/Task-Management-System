@@ -51,7 +51,7 @@ namespace Task_Management_System
         private void Form1_Load(object sender, EventArgs e)
         {
             DataRefresh();
-            comboBox1.Items.AddRange(["All","Pending","In Progress", "Completed"]);
+            comboBox1.Items.AddRange(["All", "Pending", "In Progress", "Completed"]);
             comboBox1.SelectedIndex = 0;
             comboBox1.DropDownStyle = ComboBoxStyle.DropDownList;
         }
@@ -107,6 +107,22 @@ namespace Task_Management_System
                 case 3:
                     FilteredData(3); break;
             }
+        }
+
+        private void textBox1_TextChanged(object sender, EventArgs e)
+        {
+            var text = textBox1.Text;
+            var searchResult = context.TaskItems.Select(s => new
+            {
+                s.Id,
+                s.Title,
+                s.DueDate,
+                s.Description,
+                s.Priority,
+                s.Status,
+                Category = s.Category.Name,
+            }).Where(t => t.Title.ToLower().StartsWith(text.ToLower())).ToList();
+            dataGridView1.DataSource = searchResult;
         }
     }
 }

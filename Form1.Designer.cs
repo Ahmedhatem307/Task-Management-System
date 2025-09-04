@@ -38,6 +38,8 @@
             label1 = new Label();
             Update = new Button();
             DeleteBtn = new Button();
+            textBox1 = new TextBox();
+            label2 = new Label();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
             contextMenuStrip1.SuspendLayout();
             SuspendLayout();
@@ -121,11 +123,30 @@
             DeleteBtn.UseVisualStyleBackColor = true;
             DeleteBtn.Click += deleteToolStripMenuItem_Click;
             // 
+            // textBox1
+            // 
+            textBox1.Location = new Point(242, 40);
+            textBox1.Name = "textBox1";
+            textBox1.Size = new Size(238, 27);
+            textBox1.TabIndex = 6;
+            textBox1.TextChanged += textBox1_TextChanged;
+            // 
+            // label2
+            // 
+            label2.AutoSize = true;
+            label2.Location = new Point(183, 42);
+            label2.Name = "label2";
+            label2.Size = new Size(53, 20);
+            label2.TabIndex = 7;
+            label2.Text = "Search";
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(978, 516);
+            Controls.Add(label2);
+            Controls.Add(textBox1);
             Controls.Add(DeleteBtn);
             Controls.Add(Update);
             Controls.Add(label1);
@@ -152,5 +173,7 @@
         private Label label1;
         private Button Update;
         private Button DeleteBtn;
+        private TextBox textBox1;
+        private Label label2;
     }
 }
