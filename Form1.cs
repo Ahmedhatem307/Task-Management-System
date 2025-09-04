@@ -23,7 +23,7 @@ namespace Task_Management_System
                 s.Description,
                 s.Priority,
                 s.Status,
-                s.Category.Name,
+                Category = s.Category.Name,
             }).ToList();
             dataGridView1.DataSource = data;
         }
@@ -37,7 +37,7 @@ namespace Task_Management_System
                 s.Description,
                 s.Priority,
                 s.Status,
-                s.Category.Name,
+                Category = s.Category.Name,
             }).Where(t => (int)t.Status == StatusNumber).ToList();
             dataGridView1.DataSource = data;
         }

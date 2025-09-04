@@ -36,6 +36,8 @@
             AddTask = new Button();
             comboBox1 = new ComboBox();
             label1 = new Label();
+            Update = new Button();
+            DeleteBtn = new Button();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
             contextMenuStrip1.SuspendLayout();
             SuspendLayout();
@@ -73,7 +75,7 @@
             // 
             // AddTask
             // 
-            AddTask.Location = new Point(676, 406);
+            AddTask.Location = new Point(183, 406);
             AddTask.Name = "AddTask";
             AddTask.Size = new Size(112, 30);
             AddTask.TabIndex = 1;
@@ -99,11 +101,33 @@
             label1.TabIndex = 3;
             label1.Text = "Filter By Status";
             // 
+            // Update
+            // 
+            Update.Location = new Point(676, 406);
+            Update.Name = "Update";
+            Update.Size = new Size(112, 30);
+            Update.TabIndex = 4;
+            Update.Text = "Update";
+            Update.UseVisualStyleBackColor = true;
+            Update.Click += editToolStripMenuItem_Click;
+            // 
+            // DeleteBtn
+            // 
+            DeleteBtn.Location = new Point(558, 406);
+            DeleteBtn.Name = "DeleteBtn";
+            DeleteBtn.Size = new Size(112, 30);
+            DeleteBtn.TabIndex = 5;
+            DeleteBtn.Text = "Delete";
+            DeleteBtn.UseVisualStyleBackColor = true;
+            DeleteBtn.Click += deleteToolStripMenuItem_Click;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(978, 516);
+            Controls.Add(DeleteBtn);
+            Controls.Add(Update);
             Controls.Add(label1);
             Controls.Add(comboBox1);
             Controls.Add(AddTask);
@@ -126,5 +150,7 @@
         private ToolStripMenuItem editToolStripMenuItem;
         private ComboBox comboBox1;
         private Label label1;
+        private Button Update;
+        private Button DeleteBtn;
     }
 }
