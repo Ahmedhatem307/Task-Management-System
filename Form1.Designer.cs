@@ -40,18 +40,24 @@
             DeleteBtn = new Button();
             textBox1 = new TextBox();
             label2 = new Label();
+            splitContainer1 = new SplitContainer();
+            label3 = new Label();
+            PrioritesBox = new ComboBox();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
             contextMenuStrip1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)splitContainer1).BeginInit();
+            splitContainer1.Panel2.SuspendLayout();
+            splitContainer1.SuspendLayout();
             SuspendLayout();
             // 
             // dataGridView1
             // 
             dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dataGridView1.ContextMenuStrip = contextMenuStrip1;
-            dataGridView1.Location = new Point(183, 90);
+            dataGridView1.Location = new Point(16, 161);
             dataGridView1.Name = "dataGridView1";
             dataGridView1.RowHeadersWidth = 51;
-            dataGridView1.Size = new Size(605, 287);
+            dataGridView1.Size = new Size(916, 287);
             dataGridView1.TabIndex = 0;
             dataGridView1.ColumnHeaderMouseClick += dataGridView1_ColumnHeaderMouseClick;
             // 
@@ -78,7 +84,7 @@
             // 
             // AddTask
             // 
-            AddTask.Location = new Point(183, 406);
+            AddTask.Location = new Point(16, 125);
             AddTask.Name = "AddTask";
             AddTask.Size = new Size(112, 30);
             AddTask.TabIndex = 1;
@@ -89,7 +95,7 @@
             // comboBox1
             // 
             comboBox1.FormattingEnabled = true;
-            comboBox1.Location = new Point(637, 39);
+            comboBox1.Location = new Point(781, 127);
             comboBox1.Name = "comboBox1";
             comboBox1.Size = new Size(151, 28);
             comboBox1.TabIndex = 2;
@@ -98,7 +104,7 @@
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new Point(525, 42);
+            label1.Location = new Point(781, 104);
             label1.Name = "label1";
             label1.Size = new Size(106, 20);
             label1.TabIndex = 3;
@@ -106,7 +112,7 @@
             // 
             // Update
             // 
-            Update.Location = new Point(676, 406);
+            Update.Location = new Point(134, 125);
             Update.Name = "Update";
             Update.Size = new Size(112, 30);
             Update.TabIndex = 4;
@@ -116,7 +122,7 @@
             // 
             // DeleteBtn
             // 
-            DeleteBtn.Location = new Point(558, 406);
+            DeleteBtn.Location = new Point(252, 125);
             DeleteBtn.Name = "DeleteBtn";
             DeleteBtn.Size = new Size(112, 30);
             DeleteBtn.TabIndex = 5;
@@ -126,41 +132,77 @@
             // 
             // textBox1
             // 
-            textBox1.Location = new Point(242, 40);
+            textBox1.Location = new Point(388, 127);
             textBox1.Name = "textBox1";
-            textBox1.Size = new Size(238, 27);
+            textBox1.Size = new Size(137, 27);
             textBox1.TabIndex = 6;
             textBox1.TextChanged += textBox1_TextChanged;
             // 
             // label2
             // 
             label2.AutoSize = true;
-            label2.Location = new Point(183, 42);
+            label2.Location = new Point(388, 104);
             label2.Name = "label2";
             label2.Size = new Size(53, 20);
             label2.TabIndex = 7;
             label2.Text = "Search";
             // 
+            // splitContainer1
+            // 
+            splitContainer1.Dock = DockStyle.Fill;
+            splitContainer1.Location = new Point(0, 0);
+            splitContainer1.Name = "splitContainer1";
+            // 
+            // splitContainer1.Panel2
+            // 
+            splitContainer1.Panel2.Controls.Add(label3);
+            splitContainer1.Panel2.Controls.Add(PrioritesBox);
+            splitContainer1.Panel2.Controls.Add(label1);
+            splitContainer1.Panel2.Controls.Add(Update);
+            splitContainer1.Panel2.Controls.Add(comboBox1);
+            splitContainer1.Panel2.Controls.Add(textBox1);
+            splitContainer1.Panel2.Controls.Add(AddTask);
+            splitContainer1.Panel2.Controls.Add(label2);
+            splitContainer1.Panel2.Controls.Add(dataGridView1);
+            splitContainer1.Panel2.Controls.Add(DeleteBtn);
+            splitContainer1.Size = new Size(1343, 516);
+            splitContainer1.SplitterDistance = 165;
+            splitContainer1.TabIndex = 8;
+            // 
+            // label3
+            // 
+            label3.AutoSize = true;
+            label3.Location = new Point(624, 103);
+            label3.Name = "label3";
+            label3.Size = new Size(63, 20);
+            label3.TabIndex = 9;
+            label3.Text = "Priorites";
+            // 
+            // PrioritesBox
+            // 
+            PrioritesBox.FormattingEnabled = true;
+            PrioritesBox.Location = new Point(624, 126);
+            PrioritesBox.Name = "PrioritesBox";
+            PrioritesBox.Size = new Size(151, 28);
+            PrioritesBox.TabIndex = 8;
+            PrioritesBox.SelectedIndexChanged += PrioritesBox_SelectedIndexChanged;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(978, 516);
-            Controls.Add(label2);
-            Controls.Add(textBox1);
-            Controls.Add(DeleteBtn);
-            Controls.Add(Update);
-            Controls.Add(label1);
-            Controls.Add(comboBox1);
-            Controls.Add(AddTask);
-            Controls.Add(dataGridView1);
+            ClientSize = new Size(1343, 516);
+            Controls.Add(splitContainer1);
             Name = "Form1";
             Text = "Form1";
             Load += Form1_Load;
             ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
             contextMenuStrip1.ResumeLayout(false);
+            splitContainer1.Panel2.ResumeLayout(false);
+            splitContainer1.Panel2.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)splitContainer1).EndInit();
+            splitContainer1.ResumeLayout(false);
             ResumeLayout(false);
-            PerformLayout();
         }
 
         #endregion
@@ -176,5 +218,8 @@
         private Button DeleteBtn;
         private TextBox textBox1;
         private Label label2;
+        private SplitContainer splitContainer1;
+        private Label label3;
+        private ComboBox PrioritesBox;
     }
 }

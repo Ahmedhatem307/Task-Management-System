@@ -46,6 +46,21 @@ namespace Task_Management_System
             }).Where(t => (int)t.Status == StatusNumber).ToList();
             dataGridView1.DataSource = data;
         }
+        private void PrioritesData(string priority)
+        {
+            var data = context.TaskItems.Select(s => new
+            {
+                s.Id,
+                s.Title,
+                s.DueDate,
+                s.Description,
+                s.Priority,
+                s.Status,
+                Category = s.Category.Name,
+            }).Where(t => t.Priority == priority).ToList();
+            dataGridView1.DataSource = data;
+        }
+
         private void button1_Click(object sender, EventArgs e)
         {
             AddItemForm addItemForm = new AddItemForm();
@@ -55,15 +70,13 @@ namespace Task_Management_System
 
         private void Form1_Load(object sender, EventArgs e)
         {
-
             comboBox1.Items.AddRange(["All", "Pending", "In Progress", "Completed"]);
             comboBox1.SelectedIndex = 0;
             comboBox1.DropDownStyle = ComboBoxStyle.DropDownList;
 
-            foreach (DataGridViewColumn column in dataGridView1.Columns)
-            {
-                column.SortMode = DataGridViewColumnSortMode.Automatic;
-            }
+            PrioritesBox.Items.AddRange(["All Priorites", "Low", "Medium", "High"]);
+            PrioritesBox.SelectedIndex = 0;
+            PrioritesBox.DropDownStyle = ComboBoxStyle.DropDownList;
 
             DataRefresh();
         }
@@ -142,8 +155,6 @@ namespace Task_Management_System
             DataGridViewColumn clickedColumn = dataGridView1.Columns[e.ColumnIndex];
             string columnName = clickedColumn.DataPropertyName;
 
-            
-
             var query = context.TaskItems.Select(s => new
             {
                 s.Id,
@@ -155,9 +166,9 @@ namespace Task_Management_System
                 Category = s.Category.Name,
             });
 
-            if(columnName == "DueDate")
+            if (columnName == "DueDate")
             {
-                if(sortedAscending)
+                if (sortedAscending)
                 {
                     query = query.OrderBy(t => t.DueDate.Value.Year)
                                  .ThenBy(t => t.DueDate.Value.Month)
@@ -173,9 +184,22 @@ namespace Task_Management_System
                 }
             }
 
-
-            // Sort the DataGridView
             dataGridView1.DataSource = query.ToList();
+        }
+
+        private void PrioritesBox_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            switch (PrioritesBox.SelectedIndex)
+            {
+                case 0:
+                    DataRefresh(); break;
+                case 1:
+                    PrioritesData("Low"); break;
+                case 2:
+                    PrioritesData("Medium"); break;
+                case 3:
+                    PrioritesData("High"); break;
+            }
         }
     }
 }
