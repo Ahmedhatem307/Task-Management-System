@@ -1,3 +1,4 @@
+using ClosedXML.Excel;
 using Microsoft.EntityFrameworkCore;
 using System.ComponentModel;
 using System.Linq;
@@ -15,6 +16,7 @@ namespace Task_Management_System
         int currentPage = 1;
         int pageSize;
         int totalPages;
+
         public Form1()
         {
             InitializeComponent();
@@ -120,6 +122,116 @@ namespace Task_Management_System
                 }
             }
         }
+        private void ExportReportToExcel()
+        {
+            using (var context = new TaskManagementContext())
+            {
+                
+                var completedTasks = context.TaskItems
+                    .Where(t => t.Status == Models.TaskStatus.Complete)
+                    .Select(t => new
+                    {
+                        t.Title,
+                        t.Description,
+                        t.DueDate,
+                        t.Priority,
+                        t.Status
+                    })
+                    .ToList();
+
+                var pendingTasks = context.TaskItems
+                    .Where(t => t.Status == Models.TaskStatus.Pending)
+                    .Select(t => new
+                    {
+                        t.Title,
+                        t.Description,
+                        t.DueDate,
+                        t.Priority,
+                        t.Status
+                    })
+                    .ToList();
+
+                SaveFileDialog saveFileDialog = new SaveFileDialog();
+                saveFileDialog.Filter = "Excel Files|*.xlsx";
+                saveFileDialog.Title = "Save Task Report";
+                saveFileDialog.FileName = "TaskReport.xlsx";
+
+                if (saveFileDialog.ShowDialog() == DialogResult.OK)
+                {
+                    using (var workbook = new XLWorkbook())
+                    {
+                        var worksheet = workbook.Worksheets.Add("Task Report");
+
+                        int currentRow = 1;
+
+                        
+                        worksheet.Cell(currentRow, 1).Value = $"Completed Tasks (Count: {completedTasks.Count})";
+                        worksheet.Cell(currentRow, 1).Style.Font.Bold = true;
+                        currentRow += 2;
+
+                        // Header
+                        worksheet.Cell(currentRow, 1).Value = "Title";
+                        worksheet.Cell(currentRow, 2).Value = "Description";
+                        worksheet.Cell(currentRow, 3).Value = "Due Date";
+                        worksheet.Cell(currentRow, 4).Value = "Priority";
+                        worksheet.Cell(currentRow, 5).Value = "Status";
+
+                        worksheet.Range(currentRow, 1, currentRow, 5).Style.Font.Bold = true;
+                        worksheet.Range(currentRow, 1, currentRow, 5).Style.Fill.BackgroundColor = XLColor.LightGray;
+
+                        currentRow++;
+
+                        // Rows
+                        foreach (var task in completedTasks)
+                        {
+                            worksheet.Cell(currentRow, 1).Value = task.Title;
+                            worksheet.Cell(currentRow, 2).Value = task.Description;
+                            worksheet.Cell(currentRow, 3).Value = task.DueDate?.ToString("yyyy-MM-dd");
+                            worksheet.Cell(currentRow, 4).Value = task.Priority;
+                            worksheet.Cell(currentRow, 5).Value = task.Status.Value.ToString();
+                            currentRow++;
+                        }
+
+                        currentRow += 2;
+
+                        // --- Pending Tasks Section ---
+                        worksheet.Cell(currentRow, 1).Value = $"Pending Tasks (Count: {pendingTasks.Count})";
+                        worksheet.Cell(currentRow, 1).Style.Font.Bold = true;
+                        currentRow += 2;
+
+                        // Header
+                        worksheet.Cell(currentRow, 1).Value = "Title";
+                        worksheet.Cell(currentRow, 2).Value = "Description";
+                        worksheet.Cell(currentRow, 3).Value = "Due Date";
+                        worksheet.Cell(currentRow, 4).Value = "Priority";
+                        worksheet.Cell(currentRow, 5).Value = "Status";
+
+                        worksheet.Range(currentRow, 1, currentRow, 5).Style.Font.Bold = true;
+                        worksheet.Range(currentRow, 1, currentRow, 5).Style.Fill.BackgroundColor = XLColor.LightGray;
+
+                        currentRow++;
+
+                        // Rows
+                        foreach (var task in pendingTasks)
+                        {
+                            worksheet.Cell(currentRow, 1).Value = task.Title;
+                            worksheet.Cell(currentRow, 2).Value = task.Description;
+                            worksheet.Cell(currentRow, 3).Value = task.DueDate?.ToString("yyyy-MM-dd");
+                            worksheet.Cell(currentRow, 4).Value = task.Priority;
+                            worksheet.Cell(currentRow, 5).Value = task.Status.Value.ToString();
+                            currentRow++;
+                        }
+
+                        worksheet.Columns().AdjustToContents();
+
+                        workbook.SaveAs(saveFileDialog.FileName);
+                    }
+
+                    MessageBox.Show("Excel report saved successfully!", "Export",
+                        MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+            }
+        }
         private void button1_Click(object sender, EventArgs e)
         {
             AddItemForm addItemForm = new AddItemForm();
@@ -142,10 +254,7 @@ namespace Task_Management_System
             PageCount.SelectedIndex = 3;
             PageCount.DropDownStyle = ComboBoxStyle.DropDownList;
 
-
             DataRefresh();
-
-
             LoadTasks();
             PaginateBtns();
             CheckOverdueTasks();
@@ -278,7 +387,7 @@ namespace Task_Management_System
             LoadTasks();
         }
 
-        private void button1_Click_1(object sender, EventArgs e)
+        private void NextBtn_Click(object sender, EventArgs e)
         {
             if (currentPage < totalPages)
             {
@@ -308,6 +417,11 @@ namespace Task_Management_System
                     row.DefaultCellStyle.BackColor = Color.LightCoral;
                 }
             }
+        }
+
+        private void reportToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            ExportReportToExcel();
         }
     }
 }

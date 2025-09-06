@@ -49,12 +49,15 @@
             toolStripStatusLabel1 = new ToolStripStatusLabel();
             label3 = new Label();
             PrioritesBox = new ComboBox();
+            menuStrip1 = new MenuStrip();
+            reportToolStripMenuItem = new ToolStripMenuItem();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
             contextMenuStrip1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)splitContainer1).BeginInit();
             splitContainer1.Panel2.SuspendLayout();
             splitContainer1.SuspendLayout();
             statusStrip1.SuspendLayout();
+            menuStrip1.SuspendLayout();
             SuspendLayout();
             // 
             // dataGridView1
@@ -170,6 +173,7 @@
             splitContainer1.Panel2.Controls.Add(label4);
             splitContainer1.Panel2.Controls.Add(PageCount);
             splitContainer1.Panel2.Controls.Add(statusStrip1);
+            splitContainer1.Panel2.Controls.Add(menuStrip1);
             splitContainer1.Panel2.Controls.Add(label3);
             splitContainer1.Panel2.Controls.Add(PrioritesBox);
             splitContainer1.Panel2.Controls.Add(label1);
@@ -202,7 +206,7 @@
             NextBtn.TabIndex = 13;
             NextBtn.Text = "Next";
             NextBtn.UseVisualStyleBackColor = true;
-            NextBtn.Click += button1_Click_1;
+            NextBtn.Click += NextBtn_Click;
             // 
             // label4
             // 
@@ -256,12 +260,30 @@
             PrioritesBox.TabIndex = 8;
             PrioritesBox.SelectedIndexChanged += PrioritesBox_SelectedIndexChanged;
             // 
+            // menuStrip1
+            // 
+            menuStrip1.ImageScalingSize = new Size(20, 20);
+            menuStrip1.Items.AddRange(new ToolStripItem[] { reportToolStripMenuItem });
+            menuStrip1.Location = new Point(0, 0);
+            menuStrip1.Name = "menuStrip1";
+            menuStrip1.Size = new Size(1174, 28);
+            menuStrip1.TabIndex = 15;
+            menuStrip1.Text = "menuStrip1";
+            // 
+            // reportToolStripMenuItem
+            // 
+            reportToolStripMenuItem.Name = "reportToolStripMenuItem";
+            reportToolStripMenuItem.Size = new Size(68, 24);
+            reportToolStripMenuItem.Text = "Report";
+            reportToolStripMenuItem.Click += reportToolStripMenuItem_Click;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1343, 516);
             Controls.Add(splitContainer1);
+            MainMenuStrip = menuStrip1;
             Name = "Form1";
             Text = "Form1";
             Load += Form1_Load;
@@ -273,6 +295,8 @@
             splitContainer1.ResumeLayout(false);
             statusStrip1.ResumeLayout(false);
             statusStrip1.PerformLayout();
+            menuStrip1.ResumeLayout(false);
+            menuStrip1.PerformLayout();
             ResumeLayout(false);
         }
 
@@ -298,5 +322,7 @@
         private Label label4;
         private Button NextBtn;
         private Button PreviousBtn;
+        private MenuStrip menuStrip1;
+        private ToolStripMenuItem reportToolStripMenuItem;
     }
 }
