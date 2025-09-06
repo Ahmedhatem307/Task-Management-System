@@ -100,6 +100,26 @@ namespace Task_Management_System
 
             dataGridView1.DataSource = tasks;
         }
+        private void CheckOverdueTasks()
+        {
+            using (var context = new TaskManagementContext())
+            {
+                var overdueTasks = context.TaskItems
+                    .Where(t => t.DueDate < DateTime.Now && t.Status.Value != Models.TaskStatus.Complete)
+                    .ToList();
+
+                if (overdueTasks.Any())
+                {
+                    string message = "Overdue tasks:\n";
+                    foreach (var task in overdueTasks)
+                    {
+                        message += $"- {task.Title} (Due: {task.DueDate?.ToShortDateString()})\n";
+                    }
+
+                    MessageBox.Show(message, "Overdue Alert", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                }
+            }
+        }
         private void button1_Click(object sender, EventArgs e)
         {
             AddItemForm addItemForm = new AddItemForm();
@@ -128,6 +148,7 @@ namespace Task_Management_System
 
             LoadTasks();
             PaginateBtns();
+            CheckOverdueTasks();
 
         }
 
@@ -272,6 +293,20 @@ namespace Task_Management_System
             {
                 currentPage--;
                 LoadTasks();
+            }
+        }
+
+        private void dataGridView1_RowPrePaint(object sender, DataGridViewRowPrePaintEventArgs e)
+        {
+            // Highlight the overdue tasks in the datagrid view table
+            var row = dataGridView1.Rows[e.RowIndex];
+            if (row.Cells["DueDate"].Value != null && row.Cells["Status"].Value.ToString() != "Complete")
+            {
+                DateTime dueDate = Convert.ToDateTime(row.Cells["DueDate"].Value);
+                if (dueDate < DateTime.Now)
+                {
+                    row.DefaultCellStyle.BackColor = Color.LightCoral;
+                }
             }
         }
     }

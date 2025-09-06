@@ -69,6 +69,7 @@
             dataGridView1.Size = new Size(1042, 287);
             dataGridView1.TabIndex = 0;
             dataGridView1.ColumnHeaderMouseClick += dataGridView1_ColumnHeaderMouseClick;
+            dataGridView1.RowPrePaint += dataGridView1_RowPrePaint;
             // 
             // contextMenuStrip1
             // 
