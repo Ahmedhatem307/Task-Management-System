@@ -41,6 +41,12 @@
             textBox1 = new TextBox();
             label2 = new Label();
             splitContainer1 = new SplitContainer();
+            PreviousBtn = new Button();
+            NextBtn = new Button();
+            label4 = new Label();
+            PageCount = new ComboBox();
+            statusStrip1 = new StatusStrip();
+            toolStripStatusLabel1 = new ToolStripStatusLabel();
             label3 = new Label();
             PrioritesBox = new ComboBox();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
@@ -48,16 +54,19 @@
             ((System.ComponentModel.ISupportInitialize)splitContainer1).BeginInit();
             splitContainer1.Panel2.SuspendLayout();
             splitContainer1.SuspendLayout();
+            statusStrip1.SuspendLayout();
             SuspendLayout();
             // 
             // dataGridView1
             // 
+            dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dataGridView1.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells;
             dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dataGridView1.ContextMenuStrip = contextMenuStrip1;
             dataGridView1.Location = new Point(16, 161);
             dataGridView1.Name = "dataGridView1";
             dataGridView1.RowHeadersWidth = 51;
-            dataGridView1.Size = new Size(916, 287);
+            dataGridView1.Size = new Size(1042, 287);
             dataGridView1.TabIndex = 0;
             dataGridView1.ColumnHeaderMouseClick += dataGridView1_ColumnHeaderMouseClick;
             // 
@@ -95,7 +104,7 @@
             // comboBox1
             // 
             comboBox1.FormattingEnabled = true;
-            comboBox1.Location = new Point(781, 127);
+            comboBox1.Location = new Point(907, 127);
             comboBox1.Name = "comboBox1";
             comboBox1.Size = new Size(151, 28);
             comboBox1.TabIndex = 2;
@@ -104,7 +113,7 @@
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new Point(781, 104);
+            label1.Location = new Point(907, 104);
             label1.Name = "label1";
             label1.Size = new Size(106, 20);
             label1.TabIndex = 3;
@@ -134,7 +143,7 @@
             // 
             textBox1.Location = new Point(388, 127);
             textBox1.Name = "textBox1";
-            textBox1.Size = new Size(137, 27);
+            textBox1.Size = new Size(199, 27);
             textBox1.TabIndex = 6;
             textBox1.TextChanged += textBox1_TextChanged;
             // 
@@ -155,6 +164,11 @@
             // 
             // splitContainer1.Panel2
             // 
+            splitContainer1.Panel2.Controls.Add(PreviousBtn);
+            splitContainer1.Panel2.Controls.Add(NextBtn);
+            splitContainer1.Panel2.Controls.Add(label4);
+            splitContainer1.Panel2.Controls.Add(PageCount);
+            splitContainer1.Panel2.Controls.Add(statusStrip1);
             splitContainer1.Panel2.Controls.Add(label3);
             splitContainer1.Panel2.Controls.Add(PrioritesBox);
             splitContainer1.Panel2.Controls.Add(label1);
@@ -169,10 +183,64 @@
             splitContainer1.SplitterDistance = 165;
             splitContainer1.TabIndex = 8;
             // 
+            // PreviousBtn
+            // 
+            PreviousBtn.Location = new Point(864, 454);
+            PreviousBtn.Name = "PreviousBtn";
+            PreviousBtn.Size = new Size(94, 29);
+            PreviousBtn.TabIndex = 14;
+            PreviousBtn.Text = "Previous";
+            PreviousBtn.UseVisualStyleBackColor = true;
+            PreviousBtn.Click += PreviousBtn_Click;
+            // 
+            // NextBtn
+            // 
+            NextBtn.Location = new Point(964, 454);
+            NextBtn.Name = "NextBtn";
+            NextBtn.Size = new Size(94, 29);
+            NextBtn.TabIndex = 13;
+            NextBtn.Text = "Next";
+            NextBtn.UseVisualStyleBackColor = true;
+            NextBtn.Click += button1_Click_1;
+            // 
+            // label4
+            // 
+            label4.AutoSize = true;
+            label4.Location = new Point(593, 102);
+            label4.Name = "label4";
+            label4.Size = new Size(84, 20);
+            label4.TabIndex = 12;
+            label4.Text = "Page Count";
+            // 
+            // PageCount
+            // 
+            PageCount.FormattingEnabled = true;
+            PageCount.Location = new Point(593, 127);
+            PageCount.Name = "PageCount";
+            PageCount.Size = new Size(151, 28);
+            PageCount.TabIndex = 11;
+            PageCount.SelectedIndexChanged += comboBox2_SelectedIndexChanged;
+            // 
+            // statusStrip1
+            // 
+            statusStrip1.ImageScalingSize = new Size(20, 20);
+            statusStrip1.Items.AddRange(new ToolStripItem[] { toolStripStatusLabel1 });
+            statusStrip1.Location = new Point(0, 490);
+            statusStrip1.Name = "statusStrip1";
+            statusStrip1.Size = new Size(1174, 26);
+            statusStrip1.TabIndex = 10;
+            statusStrip1.Text = "statusStrip1";
+            // 
+            // toolStripStatusLabel1
+            // 
+            toolStripStatusLabel1.Name = "toolStripStatusLabel1";
+            toolStripStatusLabel1.Size = new Size(151, 20);
+            toolStripStatusLabel1.Text = "toolStripStatusLabel1";
+            // 
             // label3
             // 
             label3.AutoSize = true;
-            label3.Location = new Point(624, 103);
+            label3.Location = new Point(750, 102);
             label3.Name = "label3";
             label3.Size = new Size(63, 20);
             label3.TabIndex = 9;
@@ -181,7 +249,7 @@
             // PrioritesBox
             // 
             PrioritesBox.FormattingEnabled = true;
-            PrioritesBox.Location = new Point(624, 126);
+            PrioritesBox.Location = new Point(750, 125);
             PrioritesBox.Name = "PrioritesBox";
             PrioritesBox.Size = new Size(151, 28);
             PrioritesBox.TabIndex = 8;
@@ -202,6 +270,8 @@
             splitContainer1.Panel2.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)splitContainer1).EndInit();
             splitContainer1.ResumeLayout(false);
+            statusStrip1.ResumeLayout(false);
+            statusStrip1.PerformLayout();
             ResumeLayout(false);
         }
 
@@ -221,5 +291,11 @@
         private SplitContainer splitContainer1;
         private Label label3;
         private ComboBox PrioritesBox;
+        private StatusStrip statusStrip1;
+        private ToolStripStatusLabel toolStripStatusLabel1;
+        private ComboBox PageCount;
+        private Label label4;
+        private Button NextBtn;
+        private Button PreviousBtn;
     }
 }
