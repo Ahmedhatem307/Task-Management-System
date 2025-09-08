@@ -30,7 +30,6 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(AddItemForm));
             textBox1 = new TextBox();
-            label1 = new Label();
             label2 = new Label();
             label3 = new Label();
             richTextBox1 = new RichTextBox();
@@ -45,9 +44,12 @@
             radioButton3 = new RadioButton();
             label7 = new Label();
             panel1 = new Panel();
+            panel2 = new Panel();
+            label1 = new Label();
             pictureBox1 = new PictureBox();
             comboBox2 = new ComboBox();
             panel1.SuspendLayout();
+            panel2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             SuspendLayout();
             // 
@@ -57,16 +59,6 @@
             textBox1.Name = "textBox1";
             textBox1.Size = new Size(362, 27);
             textBox1.TabIndex = 1;
-            // 
-            // label1
-            // 
-            label1.AutoSize = true;
-            label1.Font = new Font("Segoe UI Semibold", 19.8000011F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label1.Location = new Point(543, 19);
-            label1.Name = "label1";
-            label1.Size = new Size(238, 46);
-            label1.TabIndex = 2;
-            label1.Text = "Add New Task";
             // 
             // label2
             // 
@@ -190,6 +182,7 @@
             // 
             // panel1
             // 
+            panel1.Controls.Add(panel2);
             panel1.Controls.Add(pictureBox1);
             panel1.Controls.Add(comboBox2);
             panel1.Controls.Add(label7);
@@ -204,13 +197,32 @@
             panel1.Controls.Add(richTextBox1);
             panel1.Controls.Add(label3);
             panel1.Controls.Add(label2);
-            panel1.Controls.Add(label1);
             panel1.Controls.Add(textBox1);
             panel1.Controls.Add(SaveItem);
             panel1.Location = new Point(36, 15);
             panel1.Name = "panel1";
-            panel1.Size = new Size(937, 503);
+            panel1.Size = new Size(978, 503);
             panel1.TabIndex = 17;
+            // 
+            // panel2
+            // 
+            panel2.BackColor = Color.Navy;
+            panel2.Controls.Add(label1);
+            panel2.Location = new Point(248, 0);
+            panel2.Name = "panel2";
+            panel2.Size = new Size(727, 59);
+            panel2.TabIndex = 20;
+            // 
+            // label1
+            // 
+            label1.Font = new Font("Calibri", 28.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label1.ForeColor = SystemColors.Control;
+            label1.Location = new Point(129, 0);
+            label1.Name = "label1";
+            label1.Size = new Size(544, 59);
+            label1.TabIndex = 0;
+            label1.Text = "Add New Task";
+            label1.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // pictureBox1
             // 
@@ -240,13 +252,13 @@
             Load += AddItemForm_Load;
             panel1.ResumeLayout(false);
             panel1.PerformLayout();
+            panel2.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ResumeLayout(false);
         }
 
         #endregion
         private TextBox textBox1;
-        private Label label1;
         private Label label2;
         private Label label3;
         private RichTextBox richTextBox1;
@@ -263,5 +275,7 @@
         private Panel panel1;
         private ComboBox comboBox2;
         private PictureBox pictureBox1;
+        private Panel panel2;
+        private Label label1;
     }
 }

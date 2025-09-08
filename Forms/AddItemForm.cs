@@ -30,14 +30,14 @@ namespace Task_Management_System.Forms
             var categories = context.Categories.Select(s => s.Name).ToArray();
             comboBox2.Items.AddRange(categories);
             comboBox2.DropDownStyle = ComboBoxStyle.DropDownList;
-            
+
 
             panel1.Location = new Point(
                 (this.ClientSize.Width - panel1.Width) / 2,
                 (this.ClientSize.Height - panel1.Height) / 2
             );
             panel1.Anchor = AnchorStyles.None;
-            
+
         }
 
         private void SaveItem_Click(object sender, EventArgs e)
@@ -55,7 +55,7 @@ namespace Task_Management_System.Forms
             if (radioButton3.Checked)
                 newTask.Priority = "High";
 
-            switch(comboBox1.SelectedIndex)
+            switch (comboBox1.SelectedIndex)
             {
                 case 0:
                     newTask.Status = Models.TaskStatus.Pending;
@@ -76,7 +76,5 @@ namespace Task_Management_System.Forms
             context.SaveChanges();
             this.Close();
         }
-
-
     }
 }

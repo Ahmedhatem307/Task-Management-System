@@ -59,5 +59,15 @@ namespace Task_Management_System.Properties {
                 resourceCulture = value;
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap conny_schneider_pREq0ns_p_E_unsplash {
+            get {
+                object obj = ResourceManager.GetObject("conny-schneider-pREq0ns_p_E-unsplash", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
     }
 }

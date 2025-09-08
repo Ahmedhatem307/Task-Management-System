@@ -29,6 +29,7 @@ namespace Task_Management_System
             {
                 NextBtn.Visible = false;
                 PreviousBtn.Visible = false;
+                currentPage = 1;
             }
             else
             {
@@ -83,6 +84,7 @@ namespace Task_Management_System
         }
         private void LoadTasks()
         {
+            PaginateBtns();
             pageSize = int.Parse(PageCount.SelectedItem.ToString());
             decimal result = (decimal)numberOfTasks / (decimal)pageSize;
             totalPages = (int)Math.Ceiling(result);
@@ -101,7 +103,7 @@ namespace Task_Management_System
 
             dataGridView1.DataSource = tasks;
             toolStripStatusLabel1.Text = $"Number of Tasks: {numberOfTasks}";
-            PaginateBtns();
+            dataGridView1.ClearSelection();
         }
         private void CheckOverdueTasks()
         {
@@ -243,6 +245,11 @@ namespace Task_Management_System
 
         private void Form1_Load(object sender, EventArgs e)
         {
+            this.FormBorderStyle = FormBorderStyle.FixedSingle; // prevents resizing
+            this.MaximizeBox = false;  // removes maximize button
+            this.MinimizeBox = true;   // you can keep minimize if you like
+            this.Size = new Size(1400, 600); // your fixed size
+
             comboBox1.Items.AddRange(["All", "Pending", "In Progress", "Completed"]);
             comboBox1.SelectedIndex = 0;
             comboBox1.DropDownStyle = ComboBoxStyle.DropDownList;
@@ -258,6 +265,19 @@ namespace Task_Management_System
             LoadTasks();
             PaginateBtns();
 
+            this.BackColor = ColorTranslator.FromHtml("#F4F6F7");
+            AddTask.BackColor = ColorTranslator.FromHtml("#27AE60");
+            Update.BackColor = ColorTranslator.FromHtml("#3498DB");
+            DeleteBtn.BackColor = ColorTranslator.FromHtml("#E74C3C");
+
+            dataGridView1.BorderStyle = BorderStyle.None;
+            dataGridView1.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(245, 245, 245);
+            dataGridView1.DefaultCellStyle.SelectionBackColor = Color.FromArgb(52, 152, 219);
+            dataGridView1.DefaultCellStyle.SelectionForeColor = Color.White;
+            dataGridView1.EnableHeadersVisualStyles = false;
+            dataGridView1.ColumnHeadersDefaultCellStyle.BackColor = Color.Navy;
+            dataGridView1.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
+            dataGridView1.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 10, FontStyle.Bold);
         }
 
         private void deleteToolStripMenuItem_Click(object sender, EventArgs e)
@@ -406,14 +426,23 @@ namespace Task_Management_System
 
         private void dataGridView1_RowPrePaint(object sender, DataGridViewRowPrePaintEventArgs e)
         {
-            // Highlight the overdue tasks in the datagrid view table
+            // Highlight the overdue tasks status in the datagrid view table
             var row = dataGridView1.Rows[e.RowIndex];
             if (row.Cells["DueDate"].Value != null && row.Cells["Status"].Value.ToString() != "Complete")
             {
                 DateTime dueDate = Convert.ToDateTime(row.Cells["DueDate"].Value);
                 if (dueDate < DateTime.Now)
                 {
-                    row.DefaultCellStyle.BackColor = Color.LightCoral;
+                    row.Cells["Status"].Style.BackColor = Color.LightCoral;
+                }
+            }
+            // Highlight Completed tasks status before the due date in the datagrid view table
+            if (row.Cells["DueDate"].Value != null && row.Cells["Status"].Value.ToString() == "Complete")
+            {
+                DateTime dueDate = Convert.ToDateTime(row.Cells["DueDate"].Value);
+                if (dueDate >= DateTime.Now)
+                {
+                    row.Cells["Status"].Style.BackColor = ColorTranslator.FromHtml("#27AE60");
                 }
             }
         }
@@ -448,6 +477,16 @@ namespace Task_Management_System
                     MessageBox.Show("No completed tasks found.");
                 }
             }
+        }
+
+        private void Form1_SizeChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label5_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

@@ -83,12 +83,12 @@ namespace Task_Management_System.Forms
             if (radioButton3.Checked)
                 EditedItem.Priority = "High";
 
-            switch(comboBox1.SelectedIndex)
+            switch (comboBox1.SelectedIndex)
             {
                 case 0:
                     EditedItem.Status = Models.TaskStatus.Pending; break;
                 case 1:
-                    EditedItem.Status= Models.TaskStatus.InProgress; break;
+                    EditedItem.Status = Models.TaskStatus.InProgress; break;
                 case 2:
                     EditedItem.Status = Models.TaskStatus.Complete;
                     EditedItem.CompletedAt = DateTime.Now;
