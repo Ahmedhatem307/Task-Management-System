@@ -18,6 +18,8 @@ namespace Task_Management_System.Models
         public User User { get; set; }
         public int CategoryId { get; set; }
         public Category Category { get; set; }
+        public DateTime CreatedAt { get; set; } = DateTime.Now;
+        public DateTime? CompletedAt { get; set; }               
     }
 
     public enum TaskStatus

@@ -25,7 +25,7 @@ namespace Task_Management_System
 
         private void PaginateBtns()
         {
-            if (numberOfTasks <= 10)
+            if (numberOfTasks <= int.Parse(PageCount.Text))
             {
                 NextBtn.Visible = false;
                 PreviousBtn.Visible = false;
@@ -38,21 +38,20 @@ namespace Task_Management_System
         }
         private void DataRefresh()
         {
-            var data = context.TaskItems.Select(s => new
+            var data = context.TaskItems.Select(t => new
             {
-                s.Id,
-                s.Title,
-                s.DueDate,
-                s.Description,
-                s.Priority,
-                s.Status,
-                Category = s.Category.Name,
+                t.Id,
+                t.Title,
+                t.DueDate,
+                t.Description,
+                t.Priority,
+                t.Status,
+                Category = t.Category.Name,
             }).ToList();
             numberOfTasks = data.Count;
             toolStripStatusLabel1.Text = $"Number of Tasks: {numberOfTasks}";
             dataGridView1.DataSource = data;
             dataGridView1.Columns[0].Visible = false;
-            PaginateBtns();
         }
         private void FilteredData(int StatusNumber)
         {
@@ -84,7 +83,7 @@ namespace Task_Management_System
         }
         private void LoadTasks()
         {
-            pageSize = int.Parse(PageCount.Text);
+            pageSize = int.Parse(PageCount.SelectedItem.ToString());
             decimal result = (decimal)numberOfTasks / (decimal)pageSize;
             totalPages = (int)Math.Ceiling(result);
             var tasks = context.TaskItems.Skip((currentPage - 1) * pageSize)
@@ -97,10 +96,12 @@ namespace Task_Management_System
                     t.DueDate,
                     t.Priority,
                     t.Status,
-                    Category = t.Category.Name
+                    Category = t.Category.Name,
                 }).ToList();
 
             dataGridView1.DataSource = tasks;
+            toolStripStatusLabel1.Text = $"Number of Tasks: {numberOfTasks}";
+            PaginateBtns();
         }
         private void CheckOverdueTasks()
         {
@@ -126,7 +127,7 @@ namespace Task_Management_System
         {
             using (var context = new TaskManagementContext())
             {
-                
+
                 var completedTasks = context.TaskItems
                     .Where(t => t.Status == Models.TaskStatus.Complete)
                     .Select(t => new
@@ -164,7 +165,7 @@ namespace Task_Management_System
 
                         int currentRow = 1;
 
-                        
+
                         worksheet.Cell(currentRow, 1).Value = $"Completed Tasks (Count: {completedTasks.Count})";
                         worksheet.Cell(currentRow, 1).Style.Font.Bold = true;
                         currentRow += 2;
@@ -236,7 +237,7 @@ namespace Task_Management_System
         {
             AddItemForm addItemForm = new AddItemForm();
             addItemForm.ShowDialog();
-            DataRefresh();
+            LoadTasks();
         }
 
 
@@ -250,14 +251,12 @@ namespace Task_Management_System
             PrioritesBox.SelectedIndex = 0;
             PrioritesBox.DropDownStyle = ComboBoxStyle.DropDownList;
 
-            PageCount.Items.AddRange([1, 3, 5, 10]);
+            PageCount.Items.AddRange(["1", "3", "5", "10"]);
             PageCount.SelectedIndex = 3;
             PageCount.DropDownStyle = ComboBoxStyle.DropDownList;
 
-            DataRefresh();
             LoadTasks();
             PaginateBtns();
-            CheckOverdueTasks();
 
         }
 
@@ -280,7 +279,7 @@ namespace Task_Management_System
                     var ItemToDelete = context.TaskItems.Find(id);
                     context.TaskItems.Remove(ItemToDelete);
                     context.SaveChanges();
-                    DataRefresh();
+                    LoadTasks();
                 }
             }
         }
@@ -295,7 +294,7 @@ namespace Task_Management_System
                 EditItemForm editItemForm = new EditItemForm();
                 editItemForm.SelectedItem = context.TaskItems.Find(id);
                 editItemForm.ShowDialog();
-                DataRefresh();
+                LoadTasks();
             }
         }
 
@@ -422,6 +421,33 @@ namespace Task_Management_System
         private void reportToolStripMenuItem_Click(object sender, EventArgs e)
         {
             ExportReportToExcel();
+        }
+
+        private void overdueTasksToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            CheckOverdueTasks();
+        }
+
+        private void averageTaskCompletionTimeToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            using (var context = new TaskManagementContext())
+            {
+                var completedTasks = context.TaskItems
+                    .Where(t => t.Status == Models.TaskStatus.Complete && t.CompletedAt != null)
+                    .ToList();
+
+                if (completedTasks.Any())
+                {
+                    var averageTime = completedTasks.Average(t =>
+                        (t.CompletedAt.Value - t.CreatedAt).TotalHours);
+
+                    MessageBox.Show($"Average task completion time: {averageTime:F2} hours");
+                }
+                else
+                {
+                    MessageBox.Show("No completed tasks found.");
+                }
+            }
         }
     }
 }

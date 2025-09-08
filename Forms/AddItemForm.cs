@@ -26,10 +26,10 @@ namespace Task_Management_System.Forms
             comboBox1.DropDownStyle = ComboBoxStyle.DropDownList;
             comboBox1.Items.Add("Pending");
             comboBox1.Items.Add("In Progress");
-            comboBox1.Items.Add("Completed");
 
             var categories = context.Categories.Select(s => s.Name).ToArray();
             comboBox2.Items.AddRange(categories);
+            comboBox2.DropDownStyle = ComboBoxStyle.DropDownList;
             
 
             panel1.Location = new Point(

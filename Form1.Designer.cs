@@ -47,10 +47,12 @@
             PageCount = new ComboBox();
             statusStrip1 = new StatusStrip();
             toolStripStatusLabel1 = new ToolStripStatusLabel();
-            label3 = new Label();
-            PrioritesBox = new ComboBox();
             menuStrip1 = new MenuStrip();
             reportToolStripMenuItem = new ToolStripMenuItem();
+            overdueTasksToolStripMenuItem = new ToolStripMenuItem();
+            averageTaskCompletionTimeToolStripMenuItem = new ToolStripMenuItem();
+            label3 = new Label();
+            PrioritesBox = new ComboBox();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
             contextMenuStrip1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)splitContainer1).BeginInit();
@@ -242,6 +244,37 @@
             toolStripStatusLabel1.Size = new Size(151, 20);
             toolStripStatusLabel1.Text = "toolStripStatusLabel1";
             // 
+            // menuStrip1
+            // 
+            menuStrip1.ImageScalingSize = new Size(20, 20);
+            menuStrip1.Items.AddRange(new ToolStripItem[] { reportToolStripMenuItem, overdueTasksToolStripMenuItem, averageTaskCompletionTimeToolStripMenuItem });
+            menuStrip1.Location = new Point(0, 0);
+            menuStrip1.Name = "menuStrip1";
+            menuStrip1.Size = new Size(1174, 28);
+            menuStrip1.TabIndex = 15;
+            menuStrip1.Text = "menuStrip1";
+            // 
+            // reportToolStripMenuItem
+            // 
+            reportToolStripMenuItem.Name = "reportToolStripMenuItem";
+            reportToolStripMenuItem.Size = new Size(68, 24);
+            reportToolStripMenuItem.Text = "Report";
+            reportToolStripMenuItem.Click += reportToolStripMenuItem_Click;
+            // 
+            // overdueTasksToolStripMenuItem
+            // 
+            overdueTasksToolStripMenuItem.Name = "overdueTasksToolStripMenuItem";
+            overdueTasksToolStripMenuItem.Size = new Size(116, 24);
+            overdueTasksToolStripMenuItem.Text = "Overdue Tasks";
+            overdueTasksToolStripMenuItem.Click += overdueTasksToolStripMenuItem_Click;
+            // 
+            // averageTaskCompletionTimeToolStripMenuItem
+            // 
+            averageTaskCompletionTimeToolStripMenuItem.Name = "averageTaskCompletionTimeToolStripMenuItem";
+            averageTaskCompletionTimeToolStripMenuItem.Size = new Size(228, 24);
+            averageTaskCompletionTimeToolStripMenuItem.Text = "Average Task Completion Time";
+            averageTaskCompletionTimeToolStripMenuItem.Click += averageTaskCompletionTimeToolStripMenuItem_Click;
+            // 
             // label3
             // 
             label3.AutoSize = true;
@@ -259,23 +292,6 @@
             PrioritesBox.Size = new Size(151, 28);
             PrioritesBox.TabIndex = 8;
             PrioritesBox.SelectedIndexChanged += PrioritesBox_SelectedIndexChanged;
-            // 
-            // menuStrip1
-            // 
-            menuStrip1.ImageScalingSize = new Size(20, 20);
-            menuStrip1.Items.AddRange(new ToolStripItem[] { reportToolStripMenuItem });
-            menuStrip1.Location = new Point(0, 0);
-            menuStrip1.Name = "menuStrip1";
-            menuStrip1.Size = new Size(1174, 28);
-            menuStrip1.TabIndex = 15;
-            menuStrip1.Text = "menuStrip1";
-            // 
-            // reportToolStripMenuItem
-            // 
-            reportToolStripMenuItem.Name = "reportToolStripMenuItem";
-            reportToolStripMenuItem.Size = new Size(68, 24);
-            reportToolStripMenuItem.Text = "Report";
-            reportToolStripMenuItem.Click += reportToolStripMenuItem_Click;
             // 
             // Form1
             // 
@@ -324,5 +340,7 @@
         private Button PreviousBtn;
         private MenuStrip menuStrip1;
         private ToolStripMenuItem reportToolStripMenuItem;
+        private ToolStripMenuItem overdueTasksToolStripMenuItem;
+        private ToolStripMenuItem averageTaskCompletionTimeToolStripMenuItem;
     }
 }

@@ -15,6 +15,7 @@ namespace Task_Management_System.Forms
     {
         public TaskItem SelectedItem { get; set; }
         public TaskManagementContext context = new TaskManagementContext();
+        public DateTime SelectedItemCreationTime { get; set; }
 
         public EditItemForm()
         {
@@ -30,6 +31,7 @@ namespace Task_Management_System.Forms
             comboBox1.Items.Add("In Progress");
             comboBox1.Items.Add("Completed");
             comboBox2.DropDownStyle = ComboBoxStyle.DropDownList;
+            SelectedItemCreationTime = SelectedItem.CreatedAt;
 
             switch (SelectedItem.Priority)
             {
@@ -72,6 +74,7 @@ namespace Task_Management_System.Forms
             EditedItem.Description = richTextBox1.Text;
             EditedItem.UserId = 1;
             EditedItem.DueDate = dateTimePicker1.Value.Date;
+            EditedItem.CreatedAt = SelectedItemCreationTime;
 
             if (radioButton1.Checked)
                 EditedItem.Priority = "Low";
@@ -87,7 +90,9 @@ namespace Task_Management_System.Forms
                 case 1:
                     EditedItem.Status= Models.TaskStatus.InProgress; break;
                 case 2:
-                    EditedItem.Status = Models.TaskStatus.Complete; break;
+                    EditedItem.Status = Models.TaskStatus.Complete;
+                    EditedItem.CompletedAt = DateTime.Now;
+                    break;
             }
 
             var category = context.Categories.FirstOrDefault(c => c.Name == comboBox2.SelectedItem);
