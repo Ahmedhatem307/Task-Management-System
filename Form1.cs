@@ -278,6 +278,8 @@ namespace Task_Management_System
             dataGridView1.ColumnHeadersDefaultCellStyle.BackColor = Color.Navy;
             dataGridView1.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
             dataGridView1.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 10, FontStyle.Bold);
+
+            this.FormClosing += Form1_FormClosing;
         }
 
         private void deleteToolStripMenuItem_Click(object sender, EventArgs e)
@@ -478,15 +480,10 @@ namespace Task_Management_System
                 }
             }
         }
-
-        private void Form1_SizeChanged(object sender, EventArgs e)
+        
+        private void Form1_FormClosing(object sender, FormClosingEventArgs e)
         {
-
-        }
-
-        private void label5_Click(object sender, EventArgs e)
-        {
-
+            Application.Exit();
         }
     }
 }

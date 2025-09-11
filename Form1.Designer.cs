@@ -194,9 +194,9 @@
             label3.AutoSize = true;
             label3.Location = new Point(854, 92);
             label3.Name = "label3";
-            label3.Size = new Size(63, 20);
+            label3.Size = new Size(128, 20);
             label3.TabIndex = 9;
-            label3.Text = "Priorites";
+            label3.Text = "Group by Priorites";
             // 
             // PageCount
             // 
@@ -247,7 +247,6 @@
             label5.TabIndex = 0;
             label5.Text = "Task Management Sytem";
             label5.TextAlign = ContentAlignment.MiddleCenter;
-            label5.Click += label5_Click;
             // 
             // statusStrip1
             // 
@@ -353,7 +352,6 @@
             Name = "Form1";
             Text = "Form1";
             Load += Form1_Load;
-            SizeChanged += Form1_SizeChanged;
             ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
             contextMenuStrip1.ResumeLayout(false);
             statusStrip1.ResumeLayout(false);
